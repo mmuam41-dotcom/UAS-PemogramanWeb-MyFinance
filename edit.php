@@ -12,7 +12,7 @@ if ($id <= 0) {
     die("ID transaksi tidak valid!");
 }
 
-// Mengambil data transaksi berdasarkan ID
+// Mengambil data transaksi
 $query = mysqli_prepare($conn, "SELECT * FROM transaksi WHERE id = ?");
 mysqli_stmt_bind_param($query, "i", $id);
 mysqli_stmt_execute($query);
@@ -27,17 +27,46 @@ if (!$data) {
 // Proses update transaksi
 if (isset($_POST['update'])) {
 
-    $jenis = $_POST['jenis'];
-    $kategori = trim($_POST['kategori']);
-    $jumlah = (float) $_POST['jumlah'];
-    $keterangan = trim($_POST['keterangan']);
-    $tanggal = $_POST['tanggal'];
+    $jenis = $_POST['jenis'] ?? '';
+    $kategori = trim($_POST['kategori'] ?? '');
+    $jumlah = (float) ($_POST['jumlah'] ?? 0);
+    $keterangan = trim($_POST['keterangan'] ?? '');
+    $tanggal = $_POST['tanggal'] ?? '';
+
+    // Validasi jenis transaksi
+    $jenisValid = false;
+
+    switch ($jenis) {
+        case "Pemasukan":
+            $jenisValid = true;
+            break;
+
+        case "Pengeluaran":
+            $jenisValid = true;
+            break;
+
+        default:
+            $jenisValid = false;
+            break;
+    }
+
+    // Validasi tanggal
+    $tanggalValid = false;
+    $formatTanggal = DateTime::createFromFormat('!Y-m-d', $tanggal);
 
     if (
-        ($jenis == "Pemasukan" || $jenis == "Pengeluaran") &&
+        $formatTanggal &&
+        $formatTanggal->format('Y-m-d') === $tanggal
+    ) {
+        $tanggalValid = true;
+    }
+
+    // Validasi seluruh data
+    if (
+        $jenisValid &&
         $kategori != "" &&
         $jumlah > 0 &&
-        $tanggal != ""
+        $tanggalValid
     ) {
 
         $berhasil = $keuangan->editTransaksi(
@@ -69,7 +98,9 @@ if (isset($_POST['update'])) {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Edit Transaksi - MyFinance</title>
+
     <link rel="stylesheet" href="assets/style.css">
 </head>
 
@@ -97,17 +128,21 @@ if (isset($_POST['update'])) {
             </option>
         </select>
 
-        <input type="text" name="kategori"
+        <input type="text"
+               name="kategori"
                value="<?= htmlspecialchars($data['kategori']); ?>"
                required>
 
-        <input type="number" name="jumlah"
+        <input type="number"
+               name="jumlah"
                value="<?= htmlspecialchars($data['jumlah']); ?>"
-               min="1" required>
+               min="1"
+               required>
 
         <textarea name="keterangan"><?= htmlspecialchars($data['keterangan'] ?? ''); ?></textarea>
 
-        <input type="date" name="tanggal"
+        <input type="date"
+               name="tanggal"
                value="<?= htmlspecialchars($data['tanggal']); ?>"
                required>
 
