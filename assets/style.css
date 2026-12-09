@@ -1,0 +1,230 @@
+/* ======================================
+   RESET DAN DASAR
+====================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f1f5f9;
+    color: #333;
+    padding: 20px;
+}
+
+/* ======================================
+   CONTAINER
+====================================== */
+
+.container {
+    max-width: 1100px;
+    margin: 30px auto;
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+}
+
+/* ======================================
+   JUDUL
+====================================== */
+
+h1 {
+    color: #1e3a8a;
+    font-size: 32px;
+    margin-bottom: 8px;
+}
+
+h2 {
+    color: #263b60;
+    margin-top: 25px;
+    margin-bottom: 18px;
+}
+
+h3 {
+    margin-bottom: 12px;
+}
+
+p {
+    line-height: 1.6;
+}
+
+/* ======================================
+   RINGKASAN KEUANGAN
+====================================== */
+
+.ringkasan {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin: 20px 0;
+}
+
+.kartu {
+    padding: 24px 18px;
+    border-radius: 12px;
+    background: #eaf1ff;
+    border-left: 5px solid #2563eb;
+    transition: 0.3s;
+}
+
+.kartu:hover {
+    transform: translateY(-4px);
+}
+
+.kartu h3 {
+    color: #475569;
+    font-size: 15px;
+}
+
+.kartu p {
+    color: #1d4ed8;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+/* ======================================
+   FORM TRANSAKSI
+====================================== */
+
+form {
+    display: grid;
+    gap: 14px;
+    margin-bottom: 25px;
+    margin-top: 15px;
+}
+
+input,
+select,
+textarea,
+button {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 15px;
+    font-family: Arial, sans-serif;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: #2563eb;
+}
+
+textarea {
+    min-height: 90px;
+    resize: vertical;
+}
+
+/* ======================================
+   TOMBOL
+====================================== */
+
+button {
+    background: #2563eb;
+    color: white;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #1d4ed8;
+}
+
+/* ======================================
+   TABEL TRANSAKSI
+====================================== */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+    background: white;
+}
+
+th,
+td {
+    padding: 13px;
+    border-bottom: 1px solid #e2e8f0;
+    text-align: left;
+}
+
+th {
+    background: #263b60;
+    color: white;
+}
+
+tr:hover {
+    background: #f8fafc;
+}
+
+/* ======================================
+   LINK EDIT DAN HAPUS
+====================================== */
+
+td a {
+    text-decoration: none;
+    font-weight: bold;
+    color: #2563eb;
+}
+
+td a:hover {
+    text-decoration: underline;
+}
+
+/* ======================================
+   GARIS PEMBATAS
+====================================== */
+
+hr {
+    border: 0;
+    border-top: 1px solid #e2e8f0;
+    margin: 25px 0;
+}
+
+/* ======================================
+   TAMPILAN HP
+====================================== */
+
+@media (max-width: 768px) {
+
+    body {
+        padding: 10px;
+    }
+
+    .container {
+        padding: 18px;
+        margin: 10px auto;
+    }
+
+    h1 {
+        font-size: 26px;
+    }
+
+    .ringkasan {
+        grid-template-columns: 1fr;
+    }
+
+    .kartu p {
+        font-size: 20px;
+    }
+
+    table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+
+    th,
+    td {
+        padding: 10px;
+        font-size: 13px;
+    }
+}
