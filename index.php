@@ -7,7 +7,6 @@ $keuangan = new Keuangan($conn);
 
 // Proses hapus transaksi
 if (isset($_GET['hapus'])) {
-
     $id = (int) $_GET['hapus'];
 
     if ($id > 0) {
@@ -27,11 +26,9 @@ if (isset($_POST['tambah'])) {
     $keterangan = trim($_POST['keterangan']);
     $tanggal = $_POST['tanggal'];
 
-    // Validasi jenis transaksi menggunakan switch-case
     $jenisValid = false;
 
     switch ($jenis) {
-
         case "Pemasukan":
             $jenisValid = true;
             break;
@@ -45,7 +42,6 @@ if (isset($_POST['tambah'])) {
             break;
     }
 
-    // Validasi data transaksi
     if (
         $jenisValid &&
         $kategori != "" &&
@@ -73,13 +69,29 @@ if (isset($_POST['tambah'])) {
     }
 }
 
-// Mengambil ringkasan keuangan
+// Ringkasan keuangan
 $pemasukan = $keuangan->totalPemasukan();
 $pengeluaran = $keuangan->totalPengeluaran();
 $saldo = $keuangan->totalSaldo();
 
 // Mengambil data transaksi
 $dataTransaksi = $keuangan->tampilTransaksi();
+
+// Pencarian transaksi
+$kataKunci = trim($_GET['cari'] ?? '');
+$hasilTransaksi = [];
+
+while ($row = mysqli_fetch_assoc($dataTransaksi)) {
+
+    if (
+        $kataKunci == "" ||
+        stripos($row['jenis'], $kataKunci) !== false ||
+        stripos($row['kategori'], $kataKunci) !== false ||
+        stripos($row['keterangan'] ?? '', $kataKunci) !== false
+    ) {
+        $hasilTransaksi[] = $row;
+    }
+}
 
 ?>
 
@@ -113,23 +125,17 @@ $dataTransaksi = $keuangan->tampilTransaksi();
 
         <div class="kartu">
             <h3>Total Pemasukan</h3>
-            <p>
-                Rp <?= number_format($pemasukan, 0, ',', '.'); ?>
-            </p>
+            <p>Rp <?= number_format($pemasukan, 0, ',', '.'); ?></p>
         </div>
 
         <div class="kartu">
             <h3>Total Pengeluaran</h3>
-            <p>
-                Rp <?= number_format($pengeluaran, 0, ',', '.'); ?>
-            </p>
+            <p>Rp <?= number_format($pengeluaran, 0, ',', '.'); ?></p>
         </div>
 
         <div class="kartu">
             <h3>Sisa Saldo</h3>
-            <p>
-                Rp <?= number_format($saldo, 0, ',', '.'); ?>
-            </p>
+            <p>Rp <?= number_format($saldo, 0, ',', '.'); ?></p>
         </div>
 
     </div>
@@ -182,6 +188,21 @@ $dataTransaksi = $keuangan->tampilTransaksi();
 
     <h2>Riwayat Transaksi</h2>
 
+    <!-- FORM PENCARIAN -->
+
+    <form method="GET">
+
+        <input type="text"
+               name="cari"
+               placeholder="Cari jenis, kategori, atau keterangan..."
+               value="<?= htmlspecialchars($kataKunci); ?>">
+
+        <button type="submit">Cari</button>
+
+        <a href="index.php">Reset</a>
+
+    </form>
+
     <table>
 
         <tr>
@@ -197,7 +218,7 @@ $dataTransaksi = $keuangan->tampilTransaksi();
         <?php
         $no = 1;
 
-        while ($row = mysqli_fetch_assoc($dataTransaksi)) {
+        foreach ($hasilTransaksi as $row) {
         ?>
 
         <tr>
@@ -231,6 +252,12 @@ $dataTransaksi = $keuangan->tampilTransaksi();
 
         </tr>
 
+        <?php } ?>
+
+        <?php if (count($hasilTransaksi) == 0) { ?>
+            <tr>
+                <td colspan="7">Transaksi tidak ditemukan.</td>
+            </tr>
         <?php } ?>
 
     </table>
