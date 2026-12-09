@@ -40,3 +40,7 @@ Nama tabel: `transaksi`
 4. Buka browser.
 5. Akses `http://localhost/manajemen-keuangan-pribadi/`
 6.
+
+## Pengembangan Project
+
+Project MyFinance dibuat untuk membantu pengguna mencatat pemasukan dan pengeluaran pribadi agar pengelolaan keuangan lebih teratur.
